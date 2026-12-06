@@ -1,5 +1,7 @@
 # UAV 6-DOF Flight Simulator with LQR Autopilot (MATLAB)
 
+[![MATLAB tests](https://github.com/ArunJanis/UAV-6DOF-Flight-Simulator/actions/workflows/matlab-tests.yml/badge.svg)](https://github.com/ArunJanis/UAV-6DOF-Flight-Simulator/actions/workflows/matlab-tests.yml) ![MATLAB R2019b+](https://img.shields.io/badge/MATLAB-R2019b%2B-0076A8) ![Toolboxes](https://img.shields.io/badge/toolboxes-none%20required-2A9D8F) ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)
+
 A nonlinear six-degree-of-freedom simulation of a small fixed-wing UAV (Aerosonde class). It covers trim, linearisation and stability analysis, LQR autopilot design, Dryden turbulence and a 100-flight Monte Carlo robustness study. Written in base MATLAB with no toolboxes; also runs in GNU Octave.
 
 ![Flight path](results/07_flight_path_3d.png)
