@@ -1,0 +1,7 @@
+# MATLAB / Octave session files
+*.asv
+*.m~
+octave-workspace
+
+# large generated data (figures in results/ are kept)
+results/*.mat

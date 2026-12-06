@@ -1,0 +1,48 @@
+UAV 6-DOF FLIGHT SIMULATOR: RESULTS SUMMARY
+Aircraft: Aerosonde-class UAV, m = 11.0 kg, b = 2.90 m, S = 0.55 m^2
+
+1. TRIM
+   147 trim points solved, 119 flyable, largest residual 8.9e-12 (5.2 s)
+   Cruise 25 m/s level : alpha 2.85 deg, elevator -7.10 deg, throttle 0.774, L/D 10.41
+   Climbing turn (gamma 5 deg, R 150 m): bank 23.4 deg, alpha 3.25 deg, throttle 0.860, n = 1.071
+   Highest level-flight speed on full throttle: 32 m/s
+
+2. DYNAMIC MODES at 25 m/s (longitudinal/lateral coupling 5.8e-03)
+   Mode               wn [rad/s]     zeta period [s]   t_half [s]
+   Short period           11.017    0.444       0.64         0.14
+   Phugoid                 0.499    0.286      13.14         4.86
+   Roll subsidence        22.443    1.000        Inf         0.03
+   Dutch roll              4.793    0.238       1.35         0.61
+   Spiral                  0.089   -1.000        Inf        -7.77
+   Check against reduced-order approximations:
+     short period  wn 11.006 vs 11.017 (0.1%), zeta 0.445 vs 0.444 (0.1%)
+     phugoid       wn 0.470 vs 0.499 (5.9%), zeta 0.301 vs 0.286 (5.1%)
+     (Lanchester constant-thrust estimate: wn 0.555, zeta 0.068: thrust that falls with speed adds damping)
+     roll          lambda -22.63 vs -22.44 (0.8%)
+     Dutch roll    wn 4.528 vs 4.793 (5.5%)
+     spiral        criterion -0.0059 predicts unstable, eigenvalue +0.0892
+
+3. VERIFICATION (18.8 s)
+   Linear vs nonlinear doublet responses, NRMSE: u [m/s] 1.8%  w [m/s] 0.3%  q [deg/s] 0.3%  theta [deg] 1.1%  v [m/s] 3.5%  p [deg/s] 0.3%  r [deg/s] 1.8%  phi [deg] 0.9%  
+   RK4 observed order of accuracy: 4.12 (theory 4)
+   Dryden gust sigma [m/s]  spec [2.12 2.12 1.4] | discrete model [2.12 2.12 1.4] | sampled 60 min [2.18 2.1 1.4]
+
+4. AUTOPILOT (LQR with integral action, designed at 25 m/s)
+   Riccati residuals: longitudinal 8.7e-13, lateral 2.0e-12
+   Slowest closed-loop pole: longitudinal -0.650, lateral -0.495 [1/s]
+
+5. MISSION (75 s flight, 60.0 s to simulate)
+                               still air     moderate
+   max altitude error [m]           0.69         2.11
+   max heading error [deg]          0.37         2.55
+   RMS airspeed error [m/s]         0.12         0.96
+   max sideslip [deg]               0.52         6.92
+   max bank [deg]                  31.36        35.57
+
+6. MONTE CARLO (100 runs, loaded from results/montecarlo.mat)
+   pass rate 100.0%, diverged 0
+   max altitude error [m]   mean 1.88  95th pct 2.66  worst 3.32
+   max heading error [deg]  mean 2.20  95th pct 2.80  worst 3.16
+   max bank [deg]           mean 34.0  95th pct 37.4  worst 40.8
+
+Total run time 92 s. Figures and data are in results/
